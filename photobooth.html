@@ -1,279 +1,861 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Locket Photobooth</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10131a;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px;background:#1d2330}
-main{max-width:1000px;margin:auto;padding:18px}
-select,button,input{padding:11px;border-radius:10px;border:1px solid #414b60;background:#222a38;color:white}
-button{cursor:pointer}
-.controls{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}
-#slots{display:grid;gap:8px;margin:15px 0}
-.slot{background:#202735;padding:12px;border-radius:12px}
-.slot img{width:100%;max-height:180px;object-fit:contain;margin-top:8px}
-.slot button{margin:5px 5px 0 0}
-#preview{width:100%;max-width:450px;background:#222;display:block;margin:20px auto}
-#frameList{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.frame{background:#202735;padding:8px;border-radius:12px;cursor:pointer}
-.frame img{width:100%;height:140px;object-fit:contain}
-.frame small{display:block;margin-top:6px}
+
+body{
+  margin:0;
+  background:#10131a;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+
+header{
+  padding:22px;
+  background:#1d2330;
+  text-align:center;
+}
+
+header h1{margin:0 0 8px}
+
+main{
+  max-width:1000px;
+  margin:auto;
+  padding:18px;
+}
+
+h2{
+  margin-top:28px;
+  font-size:20px;
+}
+
+select,button,input{
+  padding:11px;
+  border-radius:10px;
+  border:1px solid #414b60;
+  background:#222a38;
+  color:white;
+  max-width:100%;
+}
+
+button{
+  cursor:pointer;
+  transition:.2s;
+}
+
+button:hover{
+  background:#39465c;
+}
+
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:15px 0;
+}
+
+#slots{
+  display:grid;
+  gap:10px;
+  margin:15px 0;
+}
+
+.slot{
+  background:#202735;
+  padding:14px;
+  border-radius:12px;
+  border:2px solid transparent;
+}
+
+.slot.active{
+  border-color:#8b9fff;
+}
+
+.slot img{
+  width:100%;
+  max-height:220px;
+  object-fit:contain;
+  margin-top:8px;
+  border-radius:8px;
+}
+
+.slot button{
+  margin:6px 5px 0 0;
+}
+
+#video{
+  width:100%;
+  max-width:420px;
+  display:none;
+  margin:10px auto;
+  border-radius:15px;
+  background:#000;
+}
+
+#capture{
+  display:none;
+  margin:10px auto;
+}
+
+#frameList{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(135px,1fr));
+  gap:12px;
+}
+
+.frame{
+  background:#202735;
+  padding:8px;
+  border-radius:12px;
+  cursor:pointer;
+  border:2px solid transparent;
+  transition:.15s;
+  overflow:hidden;
+}
+
+.frame:hover{
+  border-color:#64748b;
+}
+
+.frame.selected{
+  border-color:#8b9fff;
+  background:#303b51;
+}
+
+.frame img{
+  width:100%;
+  height:150px;
+  object-fit:contain;
+  display:block;
+  background:#151922;
+  border-radius:8px;
+}
+
+.frame small{
+  display:block;
+  margin-top:7px;
+  line-height:1.4;
+  word-break:break-word;
+}
+
+#preview{
+  width:100%;
+  max-width:450px;
+  background:#222;
+  display:block;
+  margin:20px auto;
+  border-radius:12px;
+}
+
+#status,#workerStatus{
+  padding:12px;
+  border-radius:10px;
+  background:#202735;
+  overflow-wrap:anywhere;
+}
+
+#workerStatus{
+  font-size:13px;
+  color:#a9b6cb;
+}
+
+.empty{
+  padding:20px;
+  text-align:center;
+  color:#aaa;
+}
+
+@media(max-width:500px){
+  main{padding:12px}
+  #frameList{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .frame img{height:135px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>📸 Locket Photobooth</h1>
-<p>Chọn khung · Thêm ảnh · Ghép · Tải về</p>
+  <h1>📸 Locket Photobooth</h1>
+  <p>Chọn khung · Chụp ảnh · Ghép ảnh · Tải về</p>
 </header>
 
 <main>
+
 <h2>1. Chọn số ảnh</h2>
+
 <div class="controls">
-<select id="photoCount">
-<option value="2">Photobooth 2 ảnh</option>
-<option value="3">Photobooth 3 ảnh</option>
-<option value="4" selected>Photobooth 4 ảnh</option>
-</select>
-<button id="cameraBtn">📷 Mở camera</button>
-<button id="closeCamera">Tắt camera</button>
+  <select id="photoCount">
+    <option value="2">Photobooth 2 ảnh</option>
+    <option value="3">Photobooth 3 ảnh</option>
+    <option value="4" selected>Photobooth 4 ảnh</option>
+  </select>
+
+  <button id="cameraBtn">📷 Mở camera</button>
+  <button id="closeCamera">Tắt camera</button>
 </div>
 
-<video id="video" autoplay playsinline style="width:100%;max-width:420px;display:none"></video>
-<button id="capture" style="display:none">Chụp ảnh vào ô đang chọn</button>
+<video id="video" autoplay playsinline></video>
+
+<button id="capture">📸 Chụp ảnh vào ô đang chọn</button>
 
 <h2>2. Thêm ảnh</h2>
+<p>Chọn ảnh từ máy hoặc chụp ảnh bằng camera.</p>
+
 <div id="slots"></div>
 
 <h2>3. Chọn khung</h2>
+
 <div class="controls">
-<select id="category">
-<option value="all">Tất cả khung</option>
-</select>
-<input id="search" placeholder="Tìm tên khung">
+  <select id="category">
+    <option value="all">Tất cả khung</option>
+  </select>
+
+  <input id="search" placeholder="🔎 Tìm tên khung">
 </div>
+
 <div id="frameList"></div>
 
 <h2>4. Xem trước</h2>
+
 <canvas id="preview"></canvas>
+
 <div class="controls">
-<button id="download">⬇️ Tải ảnh thành phẩm</button>
+  <button id="download">⬇️ Tải ảnh thành phẩm</button>
+  <button id="clearPhotos">🗑️ Xóa ảnh đã chọn</button>
 </div>
-<p id="status"></p>
+
+<p id="status">Đang khởi động Photobooth...</p>
+<p id="workerStatus">Đang kiểm tra máy chủ...</p>
+
 </main>
 
 <script>
-const countSelect=document.getElementById("photoCount");
-const slotsDiv=document.getElementById("slots");
-const frameList=document.getElementById("frameList");
-const categorySelect=document.getElementById("category");
-const search=document.getElementById("search");
-const canvas=document.getElementById("preview");
-const ctx=canvas.getContext("2d");
-const video=document.getElementById("video");
-const statusText=document.getElementById("status");
+"use strict";
 
-let frames=[];
-let photos=[];
-let selectedFrame=null;
-let stream=null;
-let activeSlot=0;
+// ==============================
+// CẤU HÌNH
+// ==============================
 
-function setStatus(t){statusText.textContent=t}
+const WORKER_URL =
+  "https://locket-photobooth-api.phutrong10112007.workers.dev/";
 
-function makeSlots(){
-  const n=Number(countSelect.value);
-  photos=Array(n).fill(null);
-  activeSlot=0;
-  slotsDiv.innerHTML="";
-  slotsDiv.style.gridTemplateColumns="1fr";
+const FRAME_FILE = "./frames.json";
 
-  photos.forEach((_,i)=>{
-    const box=document.createElement("div");
-    box.className="slot";
-    box.innerHTML=`
-      <b>Ảnh ${i+1}</b>
-      <input type="file" accept="image/*" data-slot="${i}">
-      <button data-select="${i}">Chọn ô này để chụp</button>
-      <div id="photo${i}"></div>
-    `;
-    slotsDiv.appendChild(box);
-  });
+// ==============================
+// LẤY CÁC PHẦN TỬ
+// ==============================
 
-  slotsDiv.querySelectorAll("input").forEach(input=>{
-    input.onchange=async()=>{
-      const file=input.files[0];
-      if(!file)return;
-      photos[Number(input.dataset.slot)]=await loadImage(URL.createObjectURL(file));
-      showPhoto(Number(input.dataset.slot));
-      draw();
-    };
-  });
+const countSelect = document.getElementById("photoCount");
+const slotsDiv = document.getElementById("slots");
+const frameList = document.getElementById("frameList");
+const categorySelect = document.getElementById("category");
+const search = document.getElementById("search");
+const canvas = document.getElementById("preview");
+const ctx = canvas.getContext("2d");
+const video = document.getElementById("video");
+const statusText = document.getElementById("status");
+const workerStatus = document.getElementById("workerStatus");
 
-  slotsDiv.querySelectorAll("[data-select]").forEach(btn=>{
-    btn.onclick=()=>activeSlot=Number(btn.dataset.select);
-  });
+// ==============================
+// BIẾN
+// ==============================
 
-  draw();
+let frames = [];
+let photos = [];
+let selectedFrame = null;
+let selectedFrameId = null;
+let stream = null;
+let activeSlot = 0;
+
+// ==============================
+// THÔNG BÁO
+// ==============================
+
+function setStatus(text){
+  statusText.textContent = text;
 }
 
-function showPhoto(i){
-  const area=document.getElementById("photo"+i);
-  if(!area)return;
-  area.innerHTML="";
-  if(!photos[i])return;
-  const img=document.createElement("img");
-  img.src=photos[i].src;
-  area.appendChild(img);
+function setWorkerStatus(text){
+  workerStatus.textContent = text;
 }
+
+// ==============================
+// TẢI ẢNH
+// ==============================
 
 function loadImage(src){
   return new Promise((resolve,reject)=>{
-    const img=new Image();
-    img.onload=()=>resolve(img);
-    img.onerror=reject;
-    img.src=src;
+    const img = new Image();
+
+    // Cho phép Canvas xuất ảnh nếu nguồn ảnh hỗ trợ CORS
+    img.crossOrigin = "anonymous";
+
+    img.onload = ()=>resolve(img);
+    img.onerror = ()=>reject(
+      new Error("Không tải được ảnh: "+src)
+    );
+
+    img.src = src;
   });
 }
 
+// ==============================
+// TẠO CÁC Ô ẢNH
+// ==============================
+
+function makeSlots(){
+  const n = Number(countSelect.value);
+
+  photos = Array(n).fill(null);
+  activeSlot = 0;
+
+  slotsDiv.innerHTML = "";
+  slotsDiv.style.gridTemplateColumns = "1fr";
+
+  for(let i=0;i<n;i++){
+    const box = document.createElement("div");
+
+    box.className = "slot";
+    box.dataset.slot = i;
+
+    box.innerHTML = `
+      <b>Ảnh ${i+1}</b>
+      <div class="controls">
+        <input type="file" accept="image/*" data-slot="${i}">
+        <button type="button" data-select="${i}">
+          Chọn ô này để chụp
+        </button>
+      </div>
+      <div id="photo${i}"></div>
+    `;
+
+    slotsDiv.appendChild(box);
+  }
+
+  // Chọn ảnh từ thiết bị
+  slotsDiv.querySelectorAll("input[type=file]").forEach(input=>{
+    input.onchange = async()=>{
+      const file = input.files?.[0];
+      if(!file)return;
+
+      const i = Number(input.dataset.slot);
+
+      try{
+        const url = URL.createObjectURL(file);
+        const img = await loadImage(url);
+
+        photos[i] = img;
+
+        showPhoto(i);
+        draw();
+
+        setStatus("Đã thêm ảnh "+(i+1));
+      }catch(e){
+        setStatus("Không đọc được ảnh đã chọn.");
+      }
+    };
+  });
+
+  // Chọn ô để chụp
+  slotsDiv.querySelectorAll("[data-select]").forEach(btn=>{
+    btn.onclick = ()=>{
+      activeSlot = Number(btn.dataset.select);
+      updateActiveSlot();
+
+      setStatus("Đang chọn ô ảnh "+(activeSlot+1));
+    };
+  });
+
+  updateActiveSlot();
+  draw();
+}
+
+// ==============================
+// CẬP NHẬT Ô ĐANG CHỌN
+// ==============================
+
+function updateActiveSlot(){
+  document.querySelectorAll(".slot").forEach((box,i)=>{
+    box.classList.toggle("active",i===activeSlot);
+  });
+}
+
+// ==============================
+// HIỆN ẢNH TRONG Ô
+// ==============================
+
+function showPhoto(i){
+  const area = document.getElementById("photo"+i);
+  if(!area)return;
+
+  area.innerHTML = "";
+
+  if(!photos[i])return;
+
+  const img = document.createElement("img");
+  img.src = photos[i].src;
+  img.alt = "Ảnh "+(i+1);
+
+  area.appendChild(img);
+}
+
+// ==============================
+// TẢI DANH SÁCH KHUNG
+// ==============================
+
 async function loadFrames(){
   try{
-    const res=await fetch("./frames.json");
-    if(!res.ok)throw Error("frames.json không tải được");
-    const data=await res.json();
-    frames=Object.entries(data).map(([id,f])=>({id,...f}));
-    const categories=[...new Set(frames.map(f=>f.category))];
-    categories.forEach(c=>{
-      const op=document.createElement("option");
-      op.value=c;op.textContent=c;
+    const res = await fetch(FRAME_FILE);
+
+    if(!res.ok){
+      throw new Error("HTTP "+res.status);
+    }
+
+    const data = await res.json();
+
+    frames = Object.entries(data).map(([id,f])=>({
+      id,
+      ...f
+    }));
+
+    // Tạo danh mục
+    const categories = [
+      ...new Set(
+        frames.map(f=>f.category).filter(Boolean)
+      )
+    ];
+
+    categorySelect.innerHTML =
+      '<option value="all">Tất cả khung</option>';
+
+    categories.forEach(category=>{
+      const op = document.createElement("option");
+
+      op.value = category;
+      op.textContent = category;
+
       categorySelect.appendChild(op);
     });
+
     renderFrames();
-    setStatus("Đã tải "+frames.length+" khung.");
+
+    setStatus("Đã tải thành công "+frames.length+" khung.");
   }catch(e){
-    setStatus("Lỗi tải frames.json. Hãy kiểm tra file nằm cùng thư mục.");
+    console.error(e);
+
+    setStatus(
+      "Không tải được frames.json. Kiểm tra file frames.json."
+    );
   }
 }
 
+// ==============================
+// HIỆN DANH SÁCH KHUNG
+// ==============================
+
 function renderFrames(){
-  const q=search.value.toLowerCase();
-  const cat=categorySelect.value;
-  frameList.innerHTML="";
-  frames.filter(f=>
-    (cat==="all"||f.category===cat)&&
-    (f.name.toLowerCase().includes(q)||f.id.toLowerCase().includes(q))
-  ).forEach(f=>{
-    const div=document.createElement("div");
-    div.className="frame";
-    div.innerHTML=`<img loading="lazy" src="${f.url}"><small>${f.name}</small>`;
-    div.onclick=async()=>{
-      selectedFrame=await loadImage(f.url);
-      setStatus("Đã chọn khung: "+f.name);
-      draw();
+  const q = search.value.trim().toLowerCase();
+  const cat = categorySelect.value;
+
+  frameList.innerHTML = "";
+
+  const filtered = frames.filter(f=>{
+    const name = String(f.name || f.id || "").toLowerCase();
+    const id = String(f.id || "").toLowerCase();
+    const category = f.category || "";
+
+    return (
+      (cat==="all" || category===cat) &&
+      (name.includes(q) || id.includes(q))
+    );
+  });
+
+  if(filtered.length===0){
+    frameList.innerHTML =
+      '<div class="empty">Không tìm thấy khung phù hợp.</div>';
+    return;
+  }
+
+  filtered.forEach(f=>{
+    const div = document.createElement("div");
+
+    div.className = "frame";
+    div.dataset.frame = f.id;
+
+    if(selectedFrameId===f.id){
+      div.classList.add("selected");
+    }
+
+    const img = document.createElement("img");
+    img.loading = "lazy";
+    img.alt = f.name || "Khung";
+    img.src = f.url;
+
+    const name = document.createElement("small");
+    name.textContent = f.name || f.id;
+
+    div.appendChild(img);
+    div.appendChild(name);
+
+    div.onclick = async()=>{
+      try{
+        setStatus("Đang tải khung...");
+
+        const loaded = await loadImage(f.url);
+
+        selectedFrame = loaded;
+        selectedFrameId = f.id;
+
+        // Đánh dấu khung đang chọn
+        document.querySelectorAll(".frame").forEach(item=>{
+          item.classList.remove("selected");
+        });
+
+        div.classList.add("selected");
+
+        draw();
+
+        setStatus("Đã chọn khung: "+(f.name || f.id));
+      }catch(e){
+        console.error(e);
+
+        setStatus(
+          "Khung này không tải được hoặc nguồn ảnh đang lỗi."
+        );
+      }
     };
+
+    // Báo ảnh khung bị lỗi
+    img.onerror = ()=>{
+      img.style.display = "none";
+      name.textContent =
+        (f.name || f.id)+" (ảnh không tải được)";
+    };
+
     frameList.appendChild(div);
   });
 }
 
+// ==============================
+// CĂN ẢNH VÀO Ô
+// ==============================
+
 function drawCover(img,x,y,w,h){
   if(!img)return;
-  const scale=Math.max(w/img.width,h/img.height);
-  const sw=w/scale,sh=h/scale;
-  const sx=(img.width-sw)/2,sy=(img.height-sh)/2;
-  ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
+
+  const scale = Math.max(
+    w/img.width,
+    h/img.height
+  );
+
+  const sw = w/scale;
+  const sh = h/scale;
+
+  const sx = (img.width-sw)/2;
+  const sy = (img.height-sh)/2;
+
+  ctx.drawImage(
+    img,
+    sx,sy,sw,sh,
+    x,y,w,h
+  );
 }
 
+// ==============================
+// GHÉP ẢNH
+// ==============================
+
 function draw(){
-  const n=photos.length||4;
-  canvas.width=900;
-  canvas.height=1350;
-  ctx.fillStyle="#fff";
+  const n = photos.length || 4;
+
+  canvas.width = 900;
+  canvas.height = 1350;
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle = "#fff";
   ctx.fillRect(0,0,canvas.width,canvas.height);
 
-  const margin=24,gap=10;
-  const slotH=(canvas.height-margin*2-gap*(n-1))/n;
+  const margin = 24;
+  const gap = 10;
 
+  const slotH =
+    (canvas.height-margin*2-gap*(n-1))/n;
+
+  // Vẽ từng ảnh
   for(let i=0;i<n;i++){
-    const y=margin+i*(slotH+gap);
-    ctx.fillStyle="#eee";
-    ctx.fillRect(margin,y,canvas.width-margin*2,slotH);
+    const y = margin+i*(slotH+gap);
+
+    ctx.fillStyle = "#eee";
+    ctx.fillRect(
+      margin,
+      y,
+      canvas.width-margin*2,
+      slotH
+    );
+
     if(photos[i]){
-      drawCover(photos[i],margin,y,canvas.width-margin*2,slotH);
+      drawCover(
+        photos[i],
+        margin,
+        y,
+        canvas.width-margin*2,
+        slotH
+      );
     }else{
-      ctx.fillStyle="#777";
-      ctx.font="32px Arial";
-      ctx.textAlign="center";
-      ctx.fillText("Ảnh "+(i+1),canvas.width/2,y+slotH/2);
+      ctx.fillStyle = "#777";
+      ctx.font = "32px Arial";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      ctx.fillText(
+        "Ảnh "+(i+1),
+        canvas.width/2,
+        y+slotH/2
+      );
     }
   }
 
-  // Khung phủ lên ảnh (nếu có)
+  // Vẽ khung lên trên
   if(selectedFrame){
-    ctx.drawImage(selectedFrame,0,0,canvas.width,canvas.height);
+    ctx.drawImage(
+      selectedFrame,
+      0,0,
+      canvas.width,
+      canvas.height
+    );
   }
 }
 
+// ==============================
+// CAMERA
+// ==============================
+
 async function openCamera(){
   try{
-    stream=await navigator.mediaDevices.getUserMedia({
-      video:{facingMode:"user"},audio:false
+    if(!navigator.mediaDevices?.getUserMedia){
+      throw new Error("Trình duyệt không hỗ trợ camera.");
+    }
+
+    closeCamera();
+
+    stream = await navigator.mediaDevices.getUserMedia({
+      video:{
+        facingMode:"user"
+      },
+      audio:false
     });
-    video.srcObject=stream;
-    video.style.display="block";
-    document.getElementById("capture").style.display="inline-block";
+
+    video.srcObject = stream;
+    video.style.display = "block";
+
+    document.getElementById("capture").style.display =
+      "block";
+
+    await video.play();
+
+    setStatus(
+      "Camera đã mở. Đang chụp vào ô "+(activeSlot+1)
+    );
   }catch(e){
-    setStatus("Không mở được camera. Kiểm tra quyền camera của trình duyệt.");
+    console.error(e);
+
+    setStatus(
+      "Không mở được camera. Kiểm tra quyền truy cập camera."
+    );
   }
 }
 
 function closeCamera(){
-  if(stream)stream.getTracks().forEach(t=>t.stop());
-  stream=null;
-  video.srcObject=null;
-  video.style.display="none";
-  document.getElementById("capture").style.display="none";
+  if(stream){
+    stream.getTracks().forEach(track=>track.stop());
+  }
+
+  stream = null;
+  video.srcObject = null;
+  video.style.display = "none";
+
+  document.getElementById("capture").style.display =
+    "none";
 }
 
-document.getElementById("capture").onclick=()=>{
+// ==============================
+// CHỤP ẢNH
+// ==============================
+
+document.getElementById("capture").onclick = ()=>{
   if(!stream)return;
-  const temp=document.createElement("canvas");
-  temp.width=video.videoWidth;
-  temp.height=video.videoHeight;
-  temp.getContext("2d").drawImage(video,0,0);
-  const img=new Image();
-  img.onload=()=>{
-    photos[activeSlot]=img;
+
+  if(!video.videoWidth || !video.videoHeight){
+    setStatus("Camera chưa sẵn sàng, thử lại.");
+    return;
+  }
+
+  const temp = document.createElement("canvas");
+
+  temp.width = video.videoWidth;
+  temp.height = video.videoHeight;
+
+  const tempCtx = temp.getContext("2d");
+
+  // Lật ảnh camera trước cho giống gương
+  tempCtx.translate(temp.width,0);
+  tempCtx.scale(-1,1);
+
+  tempCtx.drawImage(
+    video,
+    0,0,
+    temp.width,
+    temp.height
+  );
+
+  const img = new Image();
+
+  img.onload = ()=>{
+    photos[activeSlot] = img;
+
     showPhoto(activeSlot);
     draw();
-    activeSlot=(activeSlot+1)%photos.length;
-    setStatus("Đã chụp ảnh. Ô tiếp theo: "+(activeSlot+1));
+
+    // Chuyển sang ô trống kế tiếp
+    let next = -1;
+
+    for(let i=1;i<=photos.length;i++){
+      const index = (activeSlot+i)%photos.length;
+
+      if(!photos[index]){
+        next = index;
+        break;
+      }
+    }
+
+    if(next!==-1){
+      activeSlot = next;
+    }else{
+      activeSlot = (activeSlot+1)%photos.length;
+    }
+
+    updateActiveSlot();
+
+    setStatus(
+      "Đã chụp ảnh. Ô tiếp theo: "+(activeSlot+1)
+    );
   };
-  img.src=temp.toDataURL("image/png");
+
+  img.src = temp.toDataURL("image/png");
 };
 
-document.getElementById("cameraBtn").onclick=openCamera;
-document.getElementById("closeCamera").onclick=closeCamera;
+// ==============================
+// NÚT CAMERA
+// ==============================
 
-document.getElementById("download").onclick=()=>{
+document.getElementById("cameraBtn").onclick =
+  openCamera;
+
+document.getElementById("closeCamera").onclick =
+  closeCamera;
+
+// ==============================
+// TẢI ẢNH
+// ==============================
+
+document.getElementById("download").onclick = ()=>{
   if(photos.some(p=>!p)){
     setStatus("Hãy thêm đủ ảnh trước khi tải.");
     return;
   }
-  const a=document.createElement("a");
-  a.download="photobooth.png";
-  a.href=canvas.toDataURL("image/png");
-  a.click();
+
+  try{
+    const a = document.createElement("a");
+
+    a.download = "photobooth.png";
+    a.href = canvas.toDataURL("image/png");
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setStatus("Đã tạo ảnh thành phẩm.");
+  }catch(e){
+    console.error(e);
+
+    setStatus(
+      "Không thể tải ảnh. Khung có thể không hỗ trợ xuất Canvas do CORS."
+    );
+  }
 };
 
-countSelect.onchange=makeSlots;
-categorySelect.onchange=renderFrames;
-search.oninput=renderFrames;
+// ==============================
+// XÓA ẢNH
+// ==============================
+
+document.getElementById("clearPhotos").onclick = ()=>{
+  photos = Array(photos.length).fill(null);
+
+  activeSlot = 0;
+
+  for(let i=0;i<photos.length;i++){
+    showPhoto(i);
+  }
+
+  updateActiveSlot();
+  draw();
+
+  setStatus("Đã xóa ảnh. Có thể chụp lại.");
+};
+
+// ==============================
+// TÌM KIẾM / DANH MỤC
+// ==============================
+
+countSelect.onchange = makeSlots;
+categorySelect.onchange = renderFrames;
+search.oninput = renderFrames;
+
+// ==============================
+// KIỂM TRA WORKER
+// ==============================
+
+async function checkWorker(){
+  try{
+    const res = await fetch(WORKER_URL);
+
+    if(!res.ok){
+      throw new Error("HTTP "+res.status);
+    }
+
+    const data = await res.json();
+
+    setWorkerStatus(
+      "🟢 Worker đang hoạt động: "+
+      (data.name || "Photobooth API")
+    );
+  }catch(e){
+    console.error(e);
+
+    setWorkerStatus(
+      "⚪ Không kiểm tra được Worker. Web Photobooth vẫn có thể hoạt động độc lập."
+    );
+  }
+}
+
+// ==============================
+// KHỞI ĐỘNG
+// ==============================
 
 makeSlots();
 loadFrames();
+checkWorker();
+
 </script>
+
 </body>
 </html>
