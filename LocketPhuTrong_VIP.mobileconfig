@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadDisplayName</key>
+  <string>Ddinhflaam</string>
+  <key>PayloadDescription</key>
+  <string>Locket Gold, Spotify Premium, Youtube Premium, SoundCloud Go+</string>
+  <key>PayloadIdentifier</key>
+  <string>com.locketgold.doh.vKxnLNZgIlcU7OThD0HVVIUrpwd2</string>
+  <key>PayloadOrganization</key>
+  <string>LocketGold DNS</string>
+  <key>PayloadType</key>
+  <string>Configuration</string>
+  <key>PayloadUUID</key>
+  <string>7E15C6D2-885F-44F8-B70B-E6642AB819D5</string>
+  <key>PayloadVersion</key>
+  <integer>1</integer>
+  <key>PayloadRemovalDisallowed</key>
+  <false/>
+  <key>PayloadContent</key>
+  <array>
+    <!-- DNS-over-HTTPS Payload -->
+    <dict>
+      <key>PayloadType</key>
+      <string>com.apple.dnsSettings.managed</string>
+      <key>PayloadIdentifier</key>
+      <string>com.locketgold.doh.settings.vKxnLNZgIlcU7OThD0HVVIUrpwd2</string>
+      <key>PayloadUUID</key>
+      <string>6F12EFD5-E4FD-4475-BCA1-57EC0A94B094</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+      <key>PayloadDisplayName</key>
+      <string>LocketGold DNS</string>
+      <key>PayloadDescription</key>
+      <string>DNS-over-HTTPS (DoH) c·∫•u h√¨nh cho t√†i kho·∫£n LocketGold</string>
+      <key>PayloadOrganization</key>
+      <string>LocketGold DNS</string>
+      <key>DNSSettings</key>
+      <dict>
+        <key>DNSProtocol</key>
+        <string>HTTPS</string>
+        <key>ServerURL</key>
+        <string>https://dns.heylocket.xyz/dns-query/3bfcfd6561485732bab9d37e76fe907987b3e4ec7ce252eb</string>
+        <key>SupplementalMatchDomains</key>
+        <array>
+<!-- Generated from new-src/shared/app-domains.ts at request time (see
+     apple-signer.ts's supplementalMatchDomainsXml) ‚Äî the single source of
+     truth also used by DNS/src/doh-handler.ts's HIJACK_DOMAINS and every
+     AppModule.dns.hijackDomains. Do not hand-edit this list here; edit
+     shared/app-domains.ts instead, or this template will drift out of
+     sync with the other two copies again (which already happened once:
+     this file was missing securepubads.g.doubleclick.net that the DNS
+     Worker had). -->
+          <string>api.revenuecat.com</string>
+          <string>revenuecat.com</string>
+          <string>analytics.revenuecat.com</string>
+          <string>rc-cdn.revenuecat.com</string>
+          <string>sdk.revenuecat.com</string>
+          <string>gateway.revenuecat.com</string>
+          <string>errors.revenuecat.com</string>
+          <string>identity.revenuecat.com</string>
+          <string>customer.revenuecat.com</string>
+          <string>subscriptions.revenuecat.com</string>
+          <string>firebaseremoteconfig.googleapis.com</string>
+          <string>firebaseremoteconfigrealtime.googleapis.com</string>
+          <string>us-central1-locket-4252a.cloudfunctions.net</string>
+          <string>spclient.wg.spotify.com</string>
+          <string>spclient.spotify.com</string>
+          <string>gae2-spclient.spotify.com</string>
+          <string>gew4-spclient.spotify.com</string>
+          <string>guc3-spclient.spotify.com</string>
+          <string>youtubei.googleapis.com</string>
+          <string>youtube.googleapis.com</string>
+          <string>www.youtube.com</string>
+          <string>m.youtube.com</string>
+          <string>youtube.com</string>
+          <string>redirector.googlevideo.com</string>
+          <string>api-mobile.soundcloud.com</string>
+          <string>*.youtube.com</string>
+          <string>ytimg.com</string>
+          <string>ggpht.com</string>
+          <string>s.youtube.com</string>
+          <string>s2.youtube.com</string>
+          <string>firebaselogging.googleapis.com</string>
+          <string>firebaselogging-pa.googleapis.com</string>
+          <string>googleads.g.doubleclick.net</string>
+          <string>pagead2.googlesyndication.com</string>
+          <string>ad.doubleclick.net</string>
+          <string>pubads.g.doubleclick.net</string>
+          <string>securepubads.g.doubleclick.net</string>
+          <string>imasdk.googleapis.com</string>
+          <string>ads.youtube.com</string>
+          <string>ad.youtube.com</string>
+          <string>googlesyndication.com</string>
+          <string>pagead.l.doubleclick.net</string>
+          <string>static.doubleclick.net</string>
+          <string>doubleclick.net</string>
+          <string>googleadservices.com</string>
+          <string>adservice.google.com</string>
+          <string>adservice.google.com.vn</string>
+          <string>2mdn.net</string>
+          <string>ads6.youtube.com</string>
+          <string>video-ad-stats.googlevideo.com</string>
+          <string>partnerad.l.google.com</string>
+          <string>video-stats.l.google.com</string>
+          <string>oad.googlevideo.com</string>
+          <string>ctier.googlevideo.com</string>
+          <string>gads.current.spotify.com</string>
+          <string>crashdump.spotify.com</string>
+          <string>adclick.g.doubleclick.net</string>
+          <string>adeventtracker.spotify.com</string>
+          <string>ads-fa.spotify.com</string>
+          <string>analytics.spotify.com</string>
+          <string>log.spotify.com</string>
+          <string>amplitude.com</string>
+          <string>spotify.com</string>
+          <string>soundcloud.com</string>
+        </array>
+      </dict>
+    </dict>
+    <dict>
+      <key>PayloadType</key>
+      <string>com.apple.security.root</string>
+      <key>PayloadIdentifier</key>
+      <string>com.locketgold.root.ca</string>
+      <key>PayloadUUID</key>
+      <string>8F4C2B1A-6D3E-4A90-9C17-2B5E7A0D4F61</string>
+      <key>PayloadVersion</key>
+      <integer>1</integer>
+      <key>PayloadDisplayName</key>
+      <string>HeyLocket Custom Root CA</string>
+      <key>PayloadDescription</key>
+      <string>Sau khi c√†i h·ªì s∆°, v√†o C√†i ƒë·∫∑t &gt; Gi·ªõi thi·ªáu &gt; Tin c·∫≠y ch·ª©ng ch·ªâ v√† b·∫≠t ch·ª©ng ch·ªâ HeyLocket Custom Root CA.</string>
+      <key>PayloadContent</key>
+      <data>
+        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
+      </data>
+    </dict>
+  </array>
+</dict>
+</plist>
